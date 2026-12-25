@@ -70,6 +70,9 @@ export const need = (...roles) => (req, res, next) => {
   next();
 };
 
+// Render sits behind Cloudflare, which puts the visitor's real address in this header.
+export const clientIp = (req) => (process.env.RENDER && req.headers['cf-connecting-ip']) || req.ip;
+
 const hits = new Map();
 export function limited(key, max, minutes) {
   const t = Date.now(); const h = hits.get(key);

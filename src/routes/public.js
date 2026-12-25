@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { html, publicPage, page, field, btn, icon } from '../html.js';
 import { one, all, run, insert, setting } from '../db.js';
-import { hash, verify, DUMMY, startSession, endSession, need, limited, clearLimit } from '../auth.js';
+import { hash, verify, DUMMY, startSession, endSession, need, limited, clearLimit, clientIp } from '../auth.js';
 import { str, now, normLogin, money, fail } from '../util.js';
 
 const r = Router();
@@ -47,7 +47,7 @@ ${field('Phone number or email', 'login', { value: login, required: true, autoco
 r.get('/login', (req, res) => (req.user ? res.redirect('/home') : loginForm(req, res)));
 r.post('/login', async (req, res) => {
   const login = normLogin(req.body.login); const key = 'login:' + login;
-  if (limited(key, 10, 15) || limited('ip:' + req.ip, 400, 15)) return loginForm(req, res, 'Too many tries. Wait 15 minutes, then try again.', login);
+  if (limited(key, 10, 15) || limited('ip:' + clientIp(req), 400, 15)) return loginForm(req, res, 'Too many tries. Wait 15 minutes, then try again.', login);
   const u = one('SELECT * FROM users WHERE login=?', login);
   const ok = await verify(str(req.body.password, 200), u?.password || DUMMY);
   if (!u || !ok) return loginForm(req, res, 'That phone number and password do not match.', login);
@@ -67,7 +67,7 @@ r.get('/register', (req, res) => (req.user ? res.redirect('/home') : regForm(req
 r.post('/register', async (req, res) => {
   if (setting('registration') !== '1') fail(403, 'Online registration is closed.');
   const b = req.body; const login = normLogin(b.login); const name = str(b.name, 80);
-  if (limited('reg:' + req.ip, 100, 60)) return regForm(req, res, 'Too many registrations from this connection. Try again in an hour.', b);
+  if (limited('reg:' + clientIp(req), 100, 60)) return regForm(req, res, 'Too many registrations from this connection. Try again in an hour.', b);
   if (name.length < 3) return regForm(req, res, 'Enter your full name.', b);
   if (!/^0\d{9}$/.test(login)) return regForm(req, res, 'Enter a 10-digit phone number, like 0771234567.', b);
   if (str(b.password, 200).length < 8) return regForm(req, res, 'Use a password with at least 8 characters.', b);

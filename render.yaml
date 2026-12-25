@@ -1,0 +1,26 @@
+# Render reads this file from GitHub and builds the whole site by itself.
+# Guide: "Publish from GitHub" in README.md
+services:
+  - type: web
+    name: nextgen-minds-lms
+    runtime: node
+    region: singapore
+    plan: 0.5c-512mb        # change to 1c-2g before big exams or when the site feels slow
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run setup && npm start
+    healthCheckPath: /healthz
+    disk:                    # keeps the database, slips and answers safe between updates
+      name: lms-data
+      mountPath: /var/lms
+      sizeGB: 5              # can be made bigger later, never smaller
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/lms
+      - key: ADMIN_LOGIN     # Render asks you for these two when you publish
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

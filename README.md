@@ -19,23 +19,21 @@ npm start
 Open http://localhost:3000. The demo password is `demo-pass-123` for `admin@demo.lk`, `teacher@demo.lk` and student `0700000001`.
 To start again, stop the server and delete the `data` folder.
 
-## Put it on GitHub
+## Publish from GitHub (easiest)
 
-1. On github.com choose **New repository**, name it `nextgen-minds-lms`, pick **Private**, and leave the README box unticked.
-2. In this folder run the lines below with your own username.
+1. **Upload with GitHub Desktop.** Install it from desktop.github.com and sign in. Choose **File > Add local repository**, pick this folder, click **create a repository**, then **Create repository**. Click **Publish repository** and keep **Keep this code private** ticked.
+2. **Connect Render.** Sign up at render.com with your GitHub account and add a card. Choose **New > Blueprint** and pick this repository. Render reads `render.yaml`.
+3. **Type your admin login.** For `ADMIN_LOGIN` use your phone number or email. For `ADMIN_PASSWORD` use 10 or more characters. Click **Deploy Blueprint**.
+4. Open the `onrender.com` address Render shows you and log in.
 
-```
-git init -b main
-git add .
-git commit -m "NextGen Minds LMS"
-git remote add origin https://github.com/YOUR-USERNAME/nextgen-minds-lms.git
-git push -u origin main
-```
+**Change the site later:** edit files, then in GitHub Desktop click **Commit** and **Push**. Render updates the site by itself. Students' data stays on the disk.
 
-`.gitignore` keeps passwords (`.env`), the database and student files out of GitHub.
+**Your own domain:** in Render open the service, **Settings > Custom Domains**, add `learn.nextgenminds4u.com`, and create the DNS record it shows.
+
+`.gitignore` keeps passwords, the database and student files out of GitHub.
 GitHub Pages cannot run this site, because it only serves fixed files and an LMS needs a server and a database.
 
-## Go live
+## Or use your own server
 
 You need a VPS (Ubuntu 24.04, 2 CPU cores, 4 GB memory, 40 GB+ disk) and a domain or subdomain.
 A subdomain such as `learn.nextgenminds4u.com` lets the Moodle site keep running while you move over.
