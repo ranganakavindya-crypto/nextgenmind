@@ -1,0 +1,26 @@
+services:
+  lms:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATA_DIR: /app/data
+    volumes:
+      - lms_data:/app/data
+      - lms_backups:/app/backups
+  caddy: # gets and renews the HTTPS certificate by itself
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [lms]
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+volumes:
+  lms_data:
+  lms_backups:
+  caddy_data:

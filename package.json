@@ -1,0 +1,25 @@
+{
+  "name": "nextgen-minds-lms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Learning management system for NextGen Minds",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "setup": "node scripts/setup.js",
+    "demo": "node scripts/demo.js",
+    "backup": "node scripts/backup.js",
+    "test": "node --test test/*.test.js",
+    "loadtest": "node scripts/loadtest.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}
